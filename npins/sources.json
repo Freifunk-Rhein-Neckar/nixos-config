@@ -22,9 +22,9 @@
       },
       "branch": "main",
       "submodules": false,
-      "revision": "fc7d67ed1cd52af91415f92ba92b543bc7245f25",
-      "url": "https://github.com/nix-community/colmena/archive/fc7d67ed1cd52af91415f92ba92b543bc7245f25.tar.gz",
-      "hash": "sha256-Dv4jEQeqvPpicC3H8mLTyqtTgXp23p4HPiCMKqKWXFA="
+      "revision": "bed5d9a5187a927f38a1307cd98557db87f60c36",
+      "url": "https://github.com/nix-community/colmena/archive/bed5d9a5187a927f38a1307cd98557db87f60c36.tar.gz",
+      "hash": "sha256-Byhpn44E7Gl6qg5+JlnvQVsCDHyaj27CTf/ug/7/DFs="
     },
     "nebula-cert-generator": {
       "type": "Git",
