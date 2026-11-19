@@ -74,9 +74,9 @@
       },
       "branch": "nixos-26.05-small",
       "submodules": false,
-      "revision": "1e6cf0d7cf5f5354d1bfd7105813dddb527851d4",
-      "url": "https://github.com/NixOS/nixpkgs/archive/1e6cf0d7cf5f5354d1bfd7105813dddb527851d4.tar.gz",
-      "hash": "sha256-zAW6zDvAWMptz3WwRl0jX9khtVsgKTDbm7POQqIgYc4="
+      "revision": "69467f449339164b3f036b1dfa27b1b0c5e38925",
+      "url": "https://github.com/NixOS/nixpkgs/archive/69467f449339164b3f036b1dfa27b1b0c5e38925.tar.gz",
+      "hash": "sha256-zmAhBnYUn1isWKdRr5T+qnQNJ4iwRvpMtnsbQfSh3Pg="
     },
     "npins-updater": {
       "type": "Git",
