@@ -34,10 +34,6 @@ in {
     after = [ "postgresql.service" ];
   };
 
-  age.secrets."nextcloud-adminpass" = {
-    file = ../secrets/cloud1/nextcloud-adminpass.age;
-  };
-
   age.secrets."nextcloud-s3-key-secret" = {
     file = ../secrets/cloud1/nextcloud-s3-key-secret.age;
   };
@@ -47,7 +43,7 @@ in {
 
   services.nextcloud = {
     enable = true;
-    package = pkgs.nextcloud33;
+    package = pkgs.nextcloud35;
     hostName = domain;
     https = true;
     home = "/srv/nextcloud";
@@ -59,7 +55,6 @@ in {
       "opcache.interned_strings_buffer" = "24";
     };
     config = {
-      adminpassFile = config.age.secrets."nextcloud-adminpass".path;
       dbhost = "/run/postgresql";
       dbtype = "pgsql";
       dbuser = "nextcloud";

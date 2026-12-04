@@ -37,6 +37,8 @@ in
     };
   };
 
+  services.unbound.enable = true;
+
   mailserver = {
     enable = true;
     stateVersion = 5;
@@ -59,13 +61,15 @@ in
 
     x509.useACMEHost = "${config.networking.hostName}.${config.networking.domain}";
 
-    # Enable IMAP, SMTP and POP3 over SSL/TLS
-    enableImapSsl = true;
-    enablePop3Ssl = true; # forum reply mails
-    enableSubmissionSsl = true;
+    listeners = {
+      # Enable IMAP, SMTP and POP3 over SSL/TLS
+      imaps.enable = true;
+      pop3s.enable = true; # forum reply mails
+      submissions.enable = true;
 
-    # Enable the ManageSieve protocol
-    enableManageSieve = true;
+      # Enable the ManageSieve protocol
+      manageSieve.enable = true;
+    };
 
     hierarchySeparator = "/";
   };
