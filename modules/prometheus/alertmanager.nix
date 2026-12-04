@@ -3,6 +3,7 @@
   imports = [
     ../acme.nix
     ../nginx.nix
+    ./matrix-alertmanager.nix
   ];
 
   services.prometheus.alertmanager = {
@@ -85,13 +86,19 @@
             - user_key: "$PUSHOVER_USER_KEY_TOM"
               token: "$PUSHOVER_APP_TOKEN_TOM"
               priority: '{{ if eq .Status "firing" }}0{{ else }}-1{{ end }}'
-
         - name: ffrn-mon-matrix
           webhook_configs:
-          - url: '${config.services.go-neb.baseUrl}/services/hooks/Q2VtTG5qSkFGMkptbVFoc2NRS1RNVFRub3ZnUGpjVks1OTc0'
-            send_resolved: true
+            - url: "http://localhost:${toString config.services.matrix-alertmanager.port}/alerts"
+              send_resolved: true
+              http_config:
+                basic_auth:
+                  username: alertmanager
+                  password_file: "$CREDENTIALS_DIRECTORY/matrix-alertmanager-secret"
     '';
+  };
 
+  systemd.services.alertmanager.serviceConfig = {
+    LoadCredential = "matrix-alertmanager-secret:${config.age.secrets.matrix-alertmanager-secret.path}";
   };
 
   services.nginx.virtualHosts."alertmanager.int.ffrn.de" = {
