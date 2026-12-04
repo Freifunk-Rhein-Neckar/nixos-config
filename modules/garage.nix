@@ -71,7 +71,7 @@ in
     };
   };
 
-  environment.systemPackages = [ pkgs.minio-client ];
+  environment.systemPackages = [ pkgs.awscli2 ];
 
   services.nebula.networks."ffrn".firewall.inbound = lib.optionals (lib.hasAttr "ffrn" config.services.nebula.networks && config.services.nebula.networks.ffrn.enable) [
     {
