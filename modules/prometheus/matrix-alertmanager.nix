@@ -27,14 +27,14 @@
   };
 
   age.secrets."ffrn-mon-token" = {
-    file = ../secrets/stats1/ffrn-mon-token.age;
+    file = ../../secrets/stats1/ffrn-mon-token.age;
     mode = "0400";
     owner = "root";
     group = "root";
   };
 
   age.secrets."matrix-alertmanager-secret" = {
-    file = ../secrets/stats1/matrix-alertmanager-secret.age;
+    file = ../../secrets/stats1/matrix-alertmanager-secret.age;
     mode = "0400";
     owner = "root";
     group = "root";
