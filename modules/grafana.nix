@@ -120,6 +120,23 @@ in {
     locations."/" = {
       proxyPass = "http://unix:${config.services.grafana.settings.server.socket}";
     };
+    locations."/api/" = {
+      proxyPass = "http://unix:${config.services.grafana.settings.server.socket}";
+      extraConfig = ''
+        if ($request_method = 'OPTIONS') {
+            add_header 'Access-Control-Allow-Origin' 'https://map.ffrn.de' always;
+            add_header 'Access-Control-Allow-Methods' 'GET, POST, OPTIONS, PUT, DELETE, PATCH' always;
+            add_header 'Access-Control-Allow-Headers' 'Authorization, Content-Type, Accept, X-Disable-Compression, X-Grafana-Org-Id, x-datasource-uid' always;
+            add_header 'Access-Control-Max-Age' 1728000;
+            add_header 'Content-Type' 'text/plain charset=UTF-8';
+            add_header 'Content-Length' 0;
+            return 204;
+        }
+        add_header 'Access-Control-Allow-Methods' 'GET, POST, HEAD, OPTIONS' always;
+        add_header 'Access-Control-Allow-Origin' 'https://map.ffrn.de' always;
+        add_header 'Access-Control-Allow-Headers' 'Authorization, Content-Type, Accept, X-Disable-Compression, X-Grafana-Org-Id, x-datasource-uid' always;
+      '';
+    };
     locations."/api/live/" = {
       proxyPass = "http://unix:${config.services.grafana.settings.server.socket}";
       proxyWebsockets = true;
